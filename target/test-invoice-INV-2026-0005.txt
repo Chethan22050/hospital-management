@@ -1,0 +1,30 @@
+====================================================================
+              Medicare Smart Clinic, Chikkamagaluru
+         MG Road, Chikkamagaluru, Karnataka - 577101
+                 Phone: +91-8262-234567
+====================================================================
+                        TAX INVOICE / RECEIPT
+--------------------------------------------------------------------
+Invoice No     : INV-2026-0005        Status : Paid
+Booking Code   : APT-2026-0009        Date   : 31 Dec 2026, 12:11 pm
+Patient Name   : Test Integration Patient Phone  : 9845098450
+Consulting Dr. : Dr. Ananya Deshmukh  Visit  : 04 Jan 2027
+--------------------------------------------------------------------
+Description                                          Amount (INR)
+--------------------------------------------------------------------
+Doctor Consultation Fee                                   ₹750.00
+Diagnostics / Procedure Charges                           ₹200.00
+Discount Applied                                           -₹0.00
+Subtotal                                                  ₹950.00
+GST / Healthcare Service Tax (5%)                          ₹47.50
+--------------------------------------------------------------------
+NET PAYABLE TOTAL                                         ₹997.50
+Total Paid                                                ₹997.50
+Balance Due                                                 ₹0.00
+--------------------------------------------------------------------
+PAYMENT TRANSACTIONS:
+  - 31 Dec 2026, 12:11 pm | TXN-1C183720 | UPI          | ₹997.50
+--------------------------------------------------------------------
+Notes: Lab Screening
+Note: Academic Demonstration Invoice (MEDICARE HMS - VTU Project)
+====================================================================

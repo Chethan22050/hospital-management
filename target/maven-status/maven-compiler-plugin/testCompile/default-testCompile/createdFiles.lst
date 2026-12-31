@@ -1,0 +1,5 @@
+com\medicare\BillingCalculationTest.class
+com\medicare\PasswordHasherTest.class
+com\medicare\InputValidatorTest.class
+com\medicare\AuthorizationGuardTest.class
+com\medicare\MedicareIntegrationTest.class
