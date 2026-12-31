@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDICARE — Smart Healthcare Management System</title>
+  <link rel="stylesheet" href="web/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="cross-logo">+</div>
+      <div>
+        <div>MEDICARE</div>
+        <div style="font-size:11px;color:#64748b;font-weight:500;">Smart Healthcare Management System</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <button class="nav-btn active" onclick="showTab('demoSection', this)">Interactive Web Demo</button>
+      <button class="nav-btn" onclick="showTab('screenshotsSection', this)">Java Swing Screenshots (15)</button>
+      <button class="nav-btn" onclick="showTab('architectureSection', this)">Architecture & Deliverables</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>MEDICARE – Smart Healthcare Management System</h1>
+        <p>Academic Java 17 + Swing + JDBC + MySQL 8.x Micro-Project built at AIT Chikkamagaluru (VTU 3rd Sem ISE). Explore the live interactive browser preview or inspect all 15 captured Swing desktop screens.</p>
+        <div class="pill-row">
+          <span class="hero-pill">Java 17 &amp; Core OOP</span>
+          <span class="hero-pill">Java Swing + FlatLaf</span>
+          <span class="hero-pill">MySQL 8.4 + JDBC</span>
+          <span class="hero-pill">PBKDF2 Security &amp; RBAC</span>
+          <span class="hero-pill">10/10 JUnit Tests Passing</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Academic Demonstration Notice</h3>
+        <ul>
+          <li>Full desktop source code &amp; executable JAR live in this repository (<code>target/medicare-hms-1.0.0.jar</code>).</li>
+          <li>This Netlify web portal hosts the interactive browser demo, desktop screenshots, SQL scripts, and VTU documentation.</li>
+          <li>Synthetic demonstration data only—not a clinically validated platform.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 1: INTERACTIVE WEB DEMO -->
+    <section id="demoSection" class="section active">
+      <div class="card role-switcher">
+        <div>
+          <strong>Active Portal Preview:</strong> <span id="activeRoleText" class="badge badge-teal">ADMIN</span>
+          <span style="font-size:12px;color:#64748b;margin-left:8px;">Switch role to preview filtered access</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="setRole('ADMIN')">Admin View</button>
+          <button class="btn btn-soft" onclick="setRole('DOCTOR')">Doctor View</button>
+          <button class="btn btn-teal" onclick="setRole('PATIENT')">Patient View (Arjun Rao)</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card"><div class="kpi-title">TOTAL PATIENTS</div><div class="kpi-value" id="kpiPatients">5</div><div class="kpi-sub">Registered synthetic accounts</div></div>
+        <div class="card"><div class="kpi-title">ACTIVE DOCTORS</div><div class="kpi-value" id="kpiDoctors">5</div><div class="kpi-sub">Across 5 specializations</div></div>
+        <div class="card"><div class="kpi-title">PENDING / CONFIRMED</div><div class="kpi-value" id="kpiPending">3</div><div class="kpi-sub">Upcoming clinic schedule</div></div>
+        <div class="card"><div class="kpi-title">COMPLETED VISITS</div><div class="kpi-value" id="kpiCompleted">2</div><div class="kpi-sub">With medical records</div></div>
+        <div class="card"><div class="kpi-title">COLLECTED REVENUE</div><div class="kpi-value" id="kpiRevenue">₹2595.00</div><div class="kpi-sub">Settled payments</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Quick Appointment Booking Demo</h3>
+          <form onsubmit="bookDemoAppointment(event)">
+            <div class="form-grid">
+              <div><label>Patient Name</label><input id="bookPatient" value="Arjun Rao" /></div>
+              <div><label>Select Doctor</label><select id="bookDoctor"></select></div>
+              <div><label>Date</label><input id="bookDate" type="date" /></div>
+              <div><label>Reason for Visit</label><input id="bookReason" placeholder="e.g. Routine Checkup" /></div>
+            </div>
+            <div style="margin-top:12px;">
+              <label>Available Time Slot</label>
+              <div id="slotContainer" class="slot-grid"></div>
+            </div>
+            <div style="margin-top:14px;">
+              <button class="btn btn-teal" type="submit">Confirm Booking</button>
+            </div>
+            <div id="bookToast" class="toast"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Billing &amp; Invoice Settlement Demo</h3>
+          <table>
+            <thead><tr><th>Invoice</th><th>Booking</th><th>Patient</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="billTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Appointments Schedule</h3>
+        <table>
+          <thead><tr><th>Code</th><th>Patient</th><th>Doctor</th><th>Department</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th></tr></thead>
+          <tbody id="apptTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCREENSHOTS GALLERY -->
+    <section id="screenshotsSection" class="section">
+      <div class="gallery">
+        <div class="shot-card"><img src="screenshots/01_login.png" alt="Login Screen" /><div class="caption">1. Split SaaS Login &amp; Demo Quick-Fill</div></div>
+        <div class="shot-card"><img src="screenshots/02_patient_register.png" alt="Patient Registration" /><div class="caption">2. Patient Self-Registration Modal</div></div>
+        <div class="shot-card"><img src="screenshots/03_admin_dashboard.png" alt="Admin Overview" /><div class="caption">3. Admin Analytics &amp; Java2D Charts</div></div>
+        <div class="shot-card"><img src="screenshots/04_admin_doctors.png" alt="Manage Doctors" /><div class="caption">4. Admin — Manage Doctors</div></div>
+        <div class="shot-card"><img src="screenshots/05_admin_patients.png" alt="Manage Patients" /><div class="caption">5. Admin — Manage Patients</div></div>
+        <div class="shot-card"><img src="screenshots/06_admin_appointments.png" alt="Admin Appointments" /><div class="caption">6. Admin — All Hospital Appointments</div></div>
+        <div class="shot-card"><img src="screenshots/07_billing_module.png" alt="Billing Module" /><div class="caption">7. Billing &amp; Payment Transaction History</div></div>
+        <div class="shot-card"><img src="screenshots/08_invoice_preview.png" alt="Invoice Preview" /><div class="caption">8. Printable &amp; Downloadable Tax Invoice</div></div>
+        <div class="shot-card"><img src="screenshots/09_doctor_dashboard.png" alt="Doctor Dashboard" /><div class="caption">9. Doctor Dashboard &amp; Today's Queue</div></div>
+        <div class="shot-card"><img src="screenshots/10_doctor_appointments.png" alt="Doctor Appointments" /><div class="caption">10. Doctor — Assigned Appointments</div></div>
+        <div class="shot-card"><img src="screenshots/11_doctor_availability.png" alt="Doctor Availability" /><div class="caption">11. Doctor — Weekly Slot Availability</div></div>
+        <div class="shot-card"><img src="screenshots/12_patient_dashboard.png" alt="Patient Dashboard" /><div class="caption">12. Patient Dashboard</div></div>
+        <div class="shot-card"><img src="screenshots/13_patient_book_appointment.png" alt="Book Appointment" /><div class="caption">13. Patient — Calendar &amp; Time Slot Booking</div></div>
+        <div class="shot-card"><img src="screenshots/14_patient_history_records.png" alt="History and Records" /><div class="caption">14. Patient — Appointment History &amp; Prescriptions</div></div>
+        <div class="shot-card"><img src="screenshots/15_patient_profile.png" alt="Patient Profile" /><div class="caption">15. Patient — Profile &amp; PBKDF2 Password Security</div></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ARCHITECTURE & FILES -->
+    <section id="architectureSection" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Database &amp; Documentation Files</h3>
+          <table>
+            <thead><tr><th>Deliverable</th><th>Link</th></tr></thead>
+            <tbody>
+              <tr><td>MySQL 3NF Schema Script</td><td><a href="database/01_schema.sql" target="_blank">database/01_schema.sql</a></td></tr>
+              <tr><td>Synthetic Demo Seed Data</td><td><a href="database/02_seed_data.sql" target="_blank">database/02_seed_data.sql</a></td></tr>
+              <tr><td>VTU Project Report</td><td><a href="docs/PROJECT_REPORT.md" target="_blank">docs/PROJECT_REPORT.md</a></td></tr>
+              <tr><td>Testing Documentation</td><td><a href="docs/TESTING_DOC.md" target="_blank">docs/TESTING_DOC.md</a></td></tr>
+              <tr><td>Viva Questions &amp; Answers</td><td><a href="docs/VIVA_QA.md" target="_blank">docs/VIVA_QA.md</a></td></tr>
+              <tr><td>Project README</td><td><a href="README.md" target="_blank">README.md</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Demo Desktop Credentials</h3>
+          <table>
+            <thead><tr><th>Role</th><th>Username</th><th>Password</th></tr></thead>
+            <tbody>
+              <tr><td>Administrator</td><td><code>admin</code></td><td><code>Admin@123</code></td></tr>
+              <tr><td>Doctor</td><td><code>dr.ananya</code></td><td><code>Doctor@123</code></td></tr>
+              <tr><td>Patient</td><td><code>arjun.rao</code></td><td><code>Patient@123</code></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px;font-size:13px;color:#475569;">
+            Run locally on Windows via <code>run-medicare.bat</code> or <code>java -jar target/medicare-hms-1.0.0.jar</code> with MySQL 8.x running on port <code>3306</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    MEDICARE – Smart Healthcare Management System · AIT Chikkamagaluru (VTU 3rd Sem ISE) · Academic Demonstration Project
+  </footer>
+
+  <script src="web/app.js"></script>
+</body>
+</html>
