@@ -31,6 +31,9 @@ public class MedicalRecordService {
         Appointment appt = appointmentDAO.findById(appointmentId)
                 .orElseThrow(() -> new ValidationException("Appointment not found."));
         AuthorizationGuard.requireDoctorSelfOrAdmin(appt.getDoctorId());
+        if (appt.getStatus() == AppointmentStatus.CANCELLED) {
+            throw new ValidationException("Cannot record consultation notes for a cancelled appointment.");
+        }
 
         String cleanDiagnosis = InputValidator.requireNonBlank(diagnosis, "Diagnosis");
         String cleanPrescription = InputValidator.requireNonBlank(prescription, "Prescription");

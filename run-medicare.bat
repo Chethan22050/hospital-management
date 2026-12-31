@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0"
 title MEDICARE - Smart Healthcare Management System
 echo Starting MEDICARE Smart Healthcare Management System...
 
@@ -16,10 +17,15 @@ if errorlevel 1 (
     )
 )
 
-if exist "target\medicare-hms-1.0.0.jar" (
-    java -jar "target\medicare-hms-1.0.0.jar"
-) else (
+if not exist "target\medicare-hms-1.0.0.jar" (
     echo Building application JAR first...
     call "%USERPROFILE%\.tools\apache-maven-3.9.16\bin\mvn.cmd" package -DskipTests
-    java -jar "target\medicare-hms-1.0.0.jar"
+    if errorlevel 1 (
+        echo Build failed.
+        pause
+        exit /b 1
+    )
 )
+
+java -jar "target\medicare-hms-1.0.0.jar"
+if errorlevel 1 pause

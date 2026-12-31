@@ -105,18 +105,21 @@ public class BillingPanel extends JPanel implements RefreshableView {
 
         User current = SessionContext.getCurrentUser();
         boolean canGenerate = current != null && (current.getRole() == Role.ADMIN || current.getRole() == Role.DOCTOR);
+        boolean canRecordPayment = current != null && (current.getRole() == Role.ADMIN || current.getRole() == Role.PATIENT);
         if (canGenerate) {
             JButton genBtn = UIHelper.tealButton("+ Generate Bill");
             genBtn.addActionListener(e -> openGenerateBillDialog());
             actions.add(genBtn);
         }
 
-        JButton payBtn = UIHelper.primaryButton("Record Payment");
-        payBtn.addActionListener(e -> openRecordPaymentDialog());
+        if (canRecordPayment) {
+            JButton payBtn = UIHelper.primaryButton("Record Payment");
+            payBtn.addActionListener(e -> openRecordPaymentDialog());
+            actions.add(payBtn);
+        }
         JButton invoiceBtn = UIHelper.secondaryButton("View / Print Invoice");
         invoiceBtn.addActionListener(e -> openInvoicePreview());
 
-        actions.add(payBtn);
         actions.add(invoiceBtn);
 
         controlsBar.add(leftFilters, BorderLayout.WEST);

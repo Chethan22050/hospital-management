@@ -6,7 +6,7 @@
                         TAX INVOICE / RECEIPT
 --------------------------------------------------------------------
 Invoice No     : INV-2026-0005        Status : Paid
-Booking Code   : APT-2026-0009        Date   : 31 Dec 2026, 12:11 pm
+Booking Code   : APT-2026-0009        Date   : 31 Dec 2026, 12:48 pm
 Patient Name   : Test Integration Patient Phone  : 9845098450
 Consulting Dr. : Dr. Ananya Deshmukh  Visit  : 04 Jan 2027
 --------------------------------------------------------------------
@@ -23,7 +23,7 @@ Total Paid                                                ₹997.50
 Balance Due                                                 ₹0.00
 --------------------------------------------------------------------
 PAYMENT TRANSACTIONS:
-  - 31 Dec 2026, 12:11 pm | TXN-1C183720 | UPI          | ₹997.50
+  - 31 Dec 2026, 12:48 pm | TXN-5A6AF7ED | UPI          | ₹997.50
 --------------------------------------------------------------------
 Notes: Lab Screening
 Note: Academic Demonstration Invoice (MEDICARE HMS - VTU Project)
